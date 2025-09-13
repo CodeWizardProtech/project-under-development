@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Readme Generation</title>
+    <link rel="stylesheet" href="/public/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: {} }
+        }
+    </script>
+    <link id="faviconTag" rel="icon" href="/public/assets/favicon.png" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body class="bg-bg-primary-light dark:bg-bg-primary-dark text-text-primary-light dark:text-text-primary-dark">
+    <div class="container mx-auto">
+        <header class="mb-10 text-center pt-8 sm:pt-12">
+            <div class="flex justify-center sm:justify-end items-center mb-4 relative">
+                <button id="themeToggle" title="Alternar tema" class="button-icon absolute top-0 right-0 sm:relative">
+                    <svg id="themeIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"></svg>
+                </button>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold" style="color: var(--bg-accent-light);">Readme Generation</h1>
+            <p class="text-base sm:text-lg mt-2">
+                Crie READMEs incríveis para seus projetos de forma rápida e fácil!
+            </p>
+        </header>
+
+        <main class="main-content-wrapper">
+            <!-- FLEX responsivo para dividir lado a lado em md+ -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Configurações Essenciais -->
+                <section id="initialConfigSection" class="section-card flex-1 mb-8 md:mb-0">
+                    <div class="section-header">
+                        <h2 class="section-title">1. Configurações Essenciais</h2>
+                    </div>
+                    <div class="section-content space-y-6">
+                        <!-- API Key do Gemini -->
+                        <div class="form-group">
+                            <div class="label-with-help">
+                                <label for="geminiApiKey" class="label-form">Sua API Key do Gemini</label>
+                                <div class="help-tooltip-wrapper">
+                                    <button type="button" class="help-button" data-tooltip-target="tooltip-gemini-api-key" title="Dúvidas">
+                                        <ion-icon name="help-circle-outline"></ion-icon>
+                                    </button>
+                                    <div id="tooltip-gemini-api-key" class="help-tooltip hidden" data-tooltip-id="tooltip-gemini-api-key">
+                                        <button type="button" class="help-tooltip-close"><ion-icon name="close-outline"></ion-icon></button>
+                                        <h4>API Key do Gemini</h4>
+                                        <p>Sua chave secreta para acessar a inteligência artificial do Google. É como uma senha para usar os recursos do Gemini. Mantenha-a segura!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="password" name="geminiApiKey" id="geminiApiKey" class="input-field" placeholder="AIzaSy...">
+                            <p id="apiKeyError" class="error-message hidden"></p>
+                            <div class="checkbox-container">
+                                <input id="saveApiKey" name="saveApiKey" type="checkbox" class="checkbox-custom">
+                                <label for="saveApiKey" class="checkbox-label">Salvar API Key (localmente)</label>
+                            </div>
+                            <p id="apiKeyStatus" class="status-text-xs"></p>
+                        </div>
+                        <!-- Modelo Gemini -->
+                        <div class="form-group">
+                            <div class="label-with-help">
+                                <label for="geminiModelSelect" class="label-form">Modelo Gemini</label>
+                                <div class="help-tooltip-wrapper">
+                                    <button type="button" class="help-button" data-tooltip-target="tooltip-gemini-model" title="Dúvidas">
+                                        <ion-icon name="help-circle-outline"></ion-icon>
+                                    </button>
+                                    <div id="tooltip-gemini-model" class="help-tooltip hidden" data-tooltip-id="tooltip-gemini-model">
+                                        <button type="button" class="help-tooltip-close"><ion-icon name="close-outline"></ion-icon></button>
+                                        <h4>Modelo Gemini</h4>
+                                        <p>Define qual 'cérebro' do Gemini será usado. O <strong>Flash</strong> é mais rápido e econômico para a maioria dos READMEs. Outros modelos podem ser mais poderosos, mas podem ter custos diferentes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <select name="geminiModelSelect" id="geminiModelSelect" class="input-field">
+                                <option value="DEFAULT_OPTION">Insira a API Key para carregar</option>
+                            </select>
+                            <p id="geminiModelError" class="error-message hidden"></p>
+                            <div class="checkbox-container">
+                                <input id="saveGeminiModel" name="saveGeminiModel" type="checkbox" class="checkbox-custom">
+                                <label for="saveGeminiModel" class="checkbox-label">Salvar seleção de modelo</label>
+                            </div>
+                        </div>
+                        <!-- Link do Repositório -->
+                        <div class="form-group">
+                            <div class="label-with-help">
+                                <label for="repoUrl" class="label-form">Link do Repositório <span class="text-xs" style="color: var(--text-muted-light);">(Opcional)</span></label>
+                                <div class="help-tooltip-wrapper">
+                                    <button type="button" class="help-button" data-tooltip-target="tooltip-repo-url" title="Dúvidas">
+                                        <ion-icon name="help-circle-outline"></ion-icon>
+                                    </button>
+                                    <div id="tooltip-repo-url" class="help-tooltip hidden" data-tooltip-id="tooltip-repo-url">
+                                        <button type="button" class="help-tooltip-close"><ion-icon name="close-outline"></ion-icon></button>
+                                        <h4>Link do Repositório</h4>
+                                        <p>O link do seu projeto no GitHub, GitLab ou similar. Ajuda o Gemini a entender o código e a estrutura do projeto para gerar um README mais preciso e relevante.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="url" name="repoUrl" id="repoUrl" class="input-field" placeholder="https://github.com/seu-usuario/seu-projeto">
+                            <p id="repoUrlError" class="error-message hidden"></p>
+                            <div class="checkbox-container">
+                                <input id="saveRepoUrl" name="saveRepoUrl" type="checkbox" class="checkbox-custom">
+                                <label for="saveRepoUrl" class="checkbox-label">Salvar Link do Repositório</label>
+                            </div>
+                        </div>
+                        <!-- Link do Projeto -->
+                        <div class="form-group">
+                            <div class="label-with-help">
+                                <label for="projectUrl" class="label-form">Link do Projeto <span class="text-xs" style="color: var(--text-muted-light);">(Opcional)</span></label>
+                                <div class="help-tooltip-wrapper">
+                                    <button type="button" class="help-button" data-tooltip-target="tooltip-project-url" title="Dúvidas">
+                                        <ion-icon name="help-circle-outline"></ion-icon>
+                                    </button>
+                                    <div id="tooltip-project-url" class="help-tooltip hidden" data-tooltip-id="tooltip-project-url">
+                                        <button type="button" class="help-tooltip-close"><ion-icon name="close-outline"></ion-icon></button>
+                                        <h4>Link do Projeto</h4>
+                                        <p>Um link para o projeto em produção, uma demonstração ao vivo, página de download, ou qualquer outro recurso relevante que mostre o projeto em ação ou como obtê-lo. Ex: Vercel, Netlify, Itch.io, site oficial, Figma, etc.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="url" name="projectUrl" id="projectUrl" class="input-field" placeholder="https://seu-projeto.vercel.app">
+                            <p id="projectUrlError" class="error-message hidden"></p>
+                            <div class="checkbox-container">
+                                <input id="saveProjectUrl" name="saveProjectUrl" type="checkbox" class="checkbox-custom">
+                                <label for="saveProjectUrl" class="checkbox-label">Salvar Link do Projeto</label>
+                            </div>
+                        </div>
+                        <!-- LinkedIn -->
+                        <div class="form-group">
+                            <div class="label-with-help">
+                                <label for="linkedinUrl" class="label-form">Link do LinkedIn <span class="text-xs" style="color: var(--text-muted-light);">(Opcional)</span></label>
+                                <div class="help-tooltip-wrapper">
+                                    <button type="button" class="help-button" data-tooltip-target="tooltip-linkedin-url" title="Dúvidas">
+                                        <ion-icon name="help-circle-outline"></ion-icon>
+                                    </button>
+                                    <div id="tooltip-linkedin-url" class="help-tooltip hidden" data-tooltip-id="tooltip-linkedin-url">
+                                        <button type="button" class="help-tooltip-close"><ion-icon name="close-outline"></ion-icon></button>
+                                        <h4>Link do LinkedIn</h4>
+                                        <p>O link para o seu perfil no LinkedIn. Ele será incluído na seção de contato do README, permitindo que as pessoas te encontrem e se conectem profissionalmente.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="url" name="linkedinUrl" id="linkedinUrl" class="input-field" placeholder="https://linkedin.com/in/seu-perfil">
+                            <p id="linkedinUrlError" class="error-message hidden"></p>
+                            <div class="checkbox-container">
+                                <input id="saveLinkedinUrl" name="saveLinkedinUrl" type="checkbox" class="checkbox-custom">
+                                <label for="saveLinkedinUrl" class="checkbox-label">Salvar Link do LinkedIn</label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Detalhes do README -->
+                <section class="section-card flex-1">
+                    <div class="section-header">
+                        <h2 class="section-title">2. Detalhes do README</h2>
+                    </div>
+                    <div class="section-content space-y-6">
+                        <!-- Nível de Detalhe -->
+                        <div>
+                            <div class="label-with-help">
+                                <h3 class="label-form mb-3">Nível de Detalhe</h3>
+                                <div class="help-tooltip-wrapper">
+                                    <button type="button" class="help-button" data-tooltip-target="tooltip-readme-level" title="Dúvidas">
+                                        <ion-icon name="help-circle-outline"></ion-icon>
+                                    </button>
+                                    <div id="tooltip-readme-level" class="help-tooltip hidden" data-tooltip-id="tooltip-readme-level">
+                                        <button type="button" class="help-tooltip-close"><ion-icon name="close-outline"></ion-icon></button>
+                                        <h4>Nível de Detalhe do README</h4>
+                                        <p>Escolha o quão completo você quer que seu README seja:</p>
+                                        <ul>
+                                            <li><strong>Simples:</strong> Um README mais curto, com o essencial.</li>
+                                            <li><strong>Moderado:</strong> Um bom equilíbrio, com as seções mais comuns.</li>
+                                            <li><strong>Completo:</strong> Um README detalhado, com várias seções e informações aprofundadas.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="radio-group">
+                                <div>
+                                    <input type="radio" name="readmeLevel" id="levelSimple" value="simple" class="sr-only">
+                                    <label for="levelSimple" class="radio-label">
+                                        <span class="icon-wrapper"><ion-icon name="document-text-outline"></ion-icon></span>
+                                        <span class="radio-text-main">Simples</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" name="readmeLevel" id="levelModerate" value="moderate" class="sr-only" checked>
+                                    <label for="levelModerate" class="radio-label">
+                                        <span class="icon-wrapper"><ion-icon name="newspaper-outline"></ion-icon></span>
+                                        <span class="radio-text-main">Moderado</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" name="readmeLevel" id="levelComplete" value="complete" class="sr-only">
+                                    <label for="levelComplete" class="radio-label">
+                                        <span class="icon-wrapper"><ion-icon name="library-outline"></ion-icon></span>
+                                        <span class="radio-text-main">Completo</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Badges -->
+                        <div id="badgeSelectionSection">
+                            <div class="label-with-help">
+                                <h3 class="label-form mb-3">Badges Opcionais</h3>
+                                <div class="help-tooltip-wrapper">
+                                    <button type="button" class="help-button" data-tooltip-target="tooltip-badges" title="Dúvidas">
+                                        <ion-icon name="help-circle-outline"></ion-icon>
+                                    </button>
+                                    <div id="tooltip-badges" class="help-tooltip hidden" data-tooltip-id="tooltip-badges">
+                                        <button type="button" class="help-tooltip-close"><ion-icon name="close-outline"></ion-icon></button>
+                                        <h4>Badges Opcionais</h4>
+                                        <p>São pequenos ícones que você pode adicionar ao seu README para mostrar informações rápidas sobre o projeto, como a licença, o status do build, a versão da linguagem, etc.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="badgeSelectionContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                        </div>
+                        <!-- INÍCIO DA SEÇÃO INFO GEMINI -->
+                        <div class="rounded-lg bg-slate-100 dark:bg-slate-800/70 p-4 mt-2 text-xs leading-relaxed border border-slate-200 dark:border-slate-700 shadow-sm">
+                            <div class="flex items-center mb-2">
+                                <ion-icon name="information-circle-outline" class="text-sky-600 dark:text-sky-400 mr-2 text-base"></ion-icon>
+                                <span class="font-semibold text-slate-800 dark:text-slate-100">Informações sobre Modelos Gemini, Limites e API Key</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div>
+                                    <span class="font-semibold">Gemini 2.0 Flash:</span> modelo rápido e leve para textos curtos, respostas objetivas e baixo custo.<br>
+                                    <span class="font-semibold">Gemini 2.5 Pro Preview:</span> modelo avançado, indicado para tarefas complexas e raciocínio profundo.
+                                </div>
+                                <div>
+                                    <span class="font-semibold">Limites (Google AI Studio, grátis):</span>
+                                    <ul class="list-disc ml-5">
+                                        <li>Gemini 2.0 Flash: <span class="font-mono">15/minuto</span>, <span class="font-mono">1.500/dia</span></li>
+                                        <li>Gemini 2.5 Pro Preview: limites podem ser mais baixos</li>
+                                    </ul>
+                                    <span class="block mt-1 text-slate-500 dark:text-slate-400">Ultrapassou o limite? Aguarde ou contrate um plano no Google Cloud.</span>
+                                </div>
+                                <div>
+                                    <span class="font-semibold">Qual modelo escolher?</span><br>
+                                    <span class="block">Para a maioria dos usuários: <b>Gemini 2.0 Flash</b> já resolve. Só use o Pro Preview se realmente precisar.</span>
+                                </div>
+                                <div>
+                                    <span class="font-semibold">Como obter a API Key?</span>
+                                    <ol class="list-decimal ml-5">
+                                        <li>Acesse <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="underline text-sky-700 dark:text-sky-300">aistudio.google.com/app/apikey</a></li>
+                                        <li>Faça login, crie um projeto e gere sua chave (<code>AIzaSy...</code>).</li>
+                                        <li>Guarde sua chave, não compartilhe.</li>
+                                    </ol>
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-1">
+                                    * O uso de qualquer modelo está sujeito às políticas do Google. Respeite os limites e mantenha sua API Key segura.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FIM DA SEÇÃO INFO GEMINI -->
+                    </div>
+                </section>
+            </div>
+
+            <section id="uploadSection" class="section-card">
+                <div class="section-header">
+                    <h2 class="section-title">3. Upload do Projeto</h2>
+                </div>
+                <form id="uploadForm" class="section-content space-y-5">
+                    <div class="form-group">
+                        <label for="projectZip" class="label-form">Selecione o arquivo .zip do seu projeto</label>
+                        <input type="file" name="projectZip" id="projectZip" accept=".zip" class="input-field file-input">
+                        <p id="fileName" class="status-text-xs"></p>
+                        <p id="projectZipError" class="error-message hidden"></p>
+                    </div>
+                    <button type="submit" id="generateButton" class="button-primary w-full">
+                        <span class="icon-wrapper" id="buttonIconWrapper">
+                            <svg id="buttonIcon" class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </span>
+                        <span id="buttonText">Gerar README.md</span>
+                        <div id="loadingSpinner" class="spinner hidden ml-2"></div>
+                    </button>
+                </form>
+            </section>
+
+            <section id="statusSection" class="mb-6 hidden">
+                <div id="statusMessage" class="status-message-base"></div>
+            </section>
+
+            <section id="outputSection" class="section-card hidden">
+                <div class="section-header flex justify-between items-center">
+                    <h2 class="section-title">4. README.md Gerado</h2>
+                    <div class="flex space-x-3">
+                        <button id="copyButton" title="Copiar" class="button-secondary button-small">
+                            <ion-icon name="copy-outline"></ion-icon> Copiar
+                        </button>
+                        <button id="downloadButton" title="Baixar" class="button-secondary button-small">
+                            <ion-icon name="download-outline"></ion-icon> Baixar
+                        </button>
+                    </div>
+                </div>
+                <div id="readmeOutput" class="section-content mt-4">
+                    <pre><code id="readmeContent" class="language-markdown"></code></pre>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center">
+            <p>&copy; <span id="currentYear"></span> Readme Generation. Todos os direitos reservados.</p>
+            <p class="text-xs mt-1">Powered by Gemini & FastAPI.</p>
+            <div class="developer-info mt-4">
+                <p class="text-sm">Desenvolvido por Enoque Sousa</p>
+                <div class="flex justify-center space-x-4 mt-2">
+                    <a href="https://github.com/ESousa97" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <ion-icon name="logo-github"></ion-icon>
+                    </a>
+                    <a href="https://www.linkedin.com/in/enoque-sousa-bb89aa168/" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <ion-icon name="logo-linkedin"></ion-icon>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script type="module" src="/public/js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</body>
+</html>
